@@ -3,11 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI大模型在农业规划中的应用</title>
+    <meta name="description" content="探索AI大模型在农业规划中的应用，包括智慧农业、精准种植、智能育种等前沿技术，助力现代农业发展。">
+    <meta name="keywords" content="智慧农业,AI大模型,农业规划,精准农业,智能育种,神农大模型,农业AI">
+    <meta name="author" content="智慧农业AI">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / 社交媒体分享 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI大模型在农业规划中的应用 - 智慧农业AI">
+    <meta property="og:description" content="探索人工智能如何革新现代农业，助力农业规划与可持续发展">
+    <meta property="og:locale" content="zh_CN">
+
+    <title>AI大模型在农业规划中的应用 - 智慧农业AI</title>
+
+    <!-- 预连接优化 -->
+    <link rel="preconnect" href="https://img.shields.io">
+
+    <!-- 样式表 -->
     <link rel="stylesheet" href="styles.css">
-    <!-- 移除外部依赖，使用内置图标样式 -->
+    <link rel="stylesheet" href="mobile.css">
+
+    <!-- 图标样式 -->
     <style>
-        /* 基础图标样式 */
+        /* 内置图标样式 - 使用Emoji替代Font Awesome */
         .fa-seedling::before { content: "🌱"; }
         .fa-brain::before { content: "🧠"; }
         .fa-dna::before { content: "🧬"; }
@@ -25,6 +43,9 @@
         .fa-arrow-right::before { content: "→"; }
         .fa-bars::before { content: "☰"; }
         .fa-times::before { content: "✕"; }
+        .fa-envelope::before { content: "📧"; }
+        .fa-phone::before { content: "📞"; }
+
         [class^="fa-"], [class*=" fa-"] {
             display: inline-block;
             font-style: normal;
@@ -35,30 +56,33 @@
     </style>
 </head>
 <body>
+    <!-- 跳过导航链接 - 无障碍访问 -->
+    <a href="#main-content" class="skip-link">跳转到主要内容</a>
+
     <header>
-        <nav class="navbar">
+        <nav class="navbar" role="navigation" aria-label="主导航">
             <div class="nav-container">
-                <div class="logo">
-                    <i class="fas fa-seedling"></i>
+                <a href="#home" class="logo" aria-label="智慧农业AI - 返回首页">
+                    <i class="fas fa-seedling" aria-hidden="true"></i>
                     <span>智慧农业AI</span>
-                </div>
-                <ul class="nav-menu">
+                </a>
+                <ul class="nav-menu" id="nav-menu">
                     <li><a href="#home" class="nav-link">首页</a></li>
                     <li><a href="#ai-applications" class="nav-link">AI应用</a></li>
                     <li><a href="#agricultural-planning" class="nav-link">农业规划</a></li>
                     <li><a href="#policies" class="nav-link">政策动态</a></li>
                     <li><a href="#news" class="nav-link">AI新闻</a></li>
                 </ul>
-                <div class="hamburger">
+                <button class="hamburger" aria-label="切换菜单" aria-expanded="false" aria-controls="nav-menu">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
             </div>
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
         <section id="home" class="hero">
             <div class="hero-content">
                 <h1>AI大模型在农业规划中的应用</h1>
@@ -70,47 +94,47 @@
             </div>
         </section>
 
-        <section id="ai-applications" class="section">
+        <section id="ai-applications" class="section" aria-labelledby="ai-applications-title">
             <div class="container">
-                <h2>AI在农业中的应用</h2>
-                <div class="grid" id="ai-applications-grid">
+                <h2 id="ai-applications-title">AI在农业中的应用</h2>
+                <div class="grid" id="ai-applications-grid" role="list">
                     <!-- 动态内容加载 -->
                 </div>
             </div>
         </section>
 
-        <section id="agricultural-planning" class="section">
+        <section id="agricultural-planning" class="section" aria-labelledby="planning-title">
             <div class="container">
-                <h2>农业规划</h2>
-                <div class="grid" id="planning-grid">
+                <h2 id="planning-title">农业规划</h2>
+                <div class="grid" id="planning-grid" role="list">
                     <!-- 动态内容加载 -->
                 </div>
             </div>
         </section>
 
-        <section id="policies" class="section">
+        <section id="policies" class="section" aria-labelledby="policies-title">
             <div class="container">
-                <h2>农业政策动态</h2>
-                <div class="timeline" id="policy-timeline">
+                <h2 id="policies-title">农业政策动态</h2>
+                <div class="timeline" id="policy-timeline" role="list" aria-label="政策时间线">
                     <!-- 动态内容加载 -->
                 </div>
             </div>
         </section>
 
-        <section id="news" class="section">
+        <section id="news" class="section" aria-labelledby="news-title">
             <div class="container">
-                <h2>AI大模型新闻</h2>
-                <div class="news-container" id="news-container">
+                <h2 id="news-title">AI大模型新闻</h2>
+                <div class="news-container" id="news-container" role="list">
                     <!-- 动态内容加载 -->
                 </div>
                 <div class="load-more-container">
-                    <button id="load-more-news" class="btn btn-secondary">加载更多</button>
+                    <button id="load-more-news" class="btn btn-secondary" aria-label="加载更多新闻">加载更多</button>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <footer role="contentinfo">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
@@ -119,17 +143,21 @@
                 </div>
                 <div class="footer-section">
                     <h3>快速链接</h3>
-                    <ul>
-                        <li><a href="#ai-applications">AI应用</a></li>
-                        <li><a href="#agricultural-planning">农业规划</a></li>
-                        <li><a href="#policies">政策动态</a></li>
-                        <li><a href="#news">AI新闻</a></li>
-                    </ul>
+                    <nav aria-label="页脚导航">
+                        <ul>
+                            <li><a href="#ai-applications">AI应用</a></li>
+                            <li><a href="#agricultural-planning">农业规划</a></li>
+                            <li><a href="#policies">政策动态</a></li>
+                            <li><a href="#news">AI新闻</a></li>
+                        </ul>
+                    </nav>
                 </div>
                 <div class="footer-section">
                     <h3>联系我们</h3>
-                    <p><i class="fas fa-envelope"></i> info@agri-ai.com</p>
-                    <p><i class="fas fa-phone"></i> +86 123-456-7890</p>
+                    <address>
+                        <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:info@agri-ai.com">info@agri-ai.com</a></p>
+                        <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+861234567890">+86 123-456-7890</a></p>
+                    </address>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -138,28 +166,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
-    <link rel="stylesheet" href="mobile.css">
-    <script src="script.js"></script>
-    <!-- GitHub Pages版本，不使用动态后端 -->
-    <script>
-        // 模拟动态更新，实际部署时可以集成第三方API
-        console.log('🌾 智慧农业AI网站 - GitHub Pages版本');
-        console.log('📊 数据每小时更新一次');
-        
-        // 模拟后端连接成功
-        setTimeout(() => {
-            const statusDiv = document.createElement('div');
-            statusDiv.className = 'status-indicator';
-            statusDiv.innerHTML = '🟢 静态网站运行中';
-            
-            const existingStatus = document.querySelector('.status-indicator');
-            if (existingStatus) {
-                existingStatus.replaceWith(statusDiv);
-            }
-        }, 2000);
-    </script>
-    <script src="static_data.js"></script>
+    <!-- JavaScript - 只加载一次 -->
     <script src="script.js"></script>
 </body>
 </html>

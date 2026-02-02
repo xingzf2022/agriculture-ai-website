@@ -1,257 +1,374 @@
-# 🌐 智慧农业AI网站 - 部署和分享指南
+/* ===========================================
+   移动端响应式样式
+   智慧农业AI网站 - Mobile Styles
+   =========================================== */
 
-## 🎯 让更多人访问您的网站
-
-### 🏠 方法1：局域网分享（立即可用）
-
-#### ✅ 适用场景：
-- 家庭成员访问
-- 办公室同事访问
-- 同WiFi下的朋友访问
-
-#### 📋 操作步骤：
-1. **找到内网IP地址**
-   ```bash
-   ipconfig
-   ```
-   复制"IPv4 地址"（如：192.168.1.105）
-
-2. **告诉访问地址**
-   ```
-   http://192.168.1.105:8080
-   ```
-
-3. **确保防火墙允许**
-   - Windows防火墙可能会阻挡
-   - 选择"允许访问"
-
----
-
-### 🌍 方法2：免费网络部署（永久免费）
-
-#### 🎯 选项A：GitHub Pages（推荐）
-
-**优点：**
-- 完全免费
-- 官方托管，稳定可靠
-- 支持自定义域名
-- 全球CDN加速
-
-**步骤：**
-1. **注册GitHub账号**
-   - 访问 https://github.com
-   - 点击"Sign up"免费注册
-
-2. **创建新仓库**
-   - 点击"New repository"
-   - 仓库名：`agriculture-ai-website`
-   - 选择"Public"
-   - 勾选"Add a README file"
-
-3. **上传网站文件**
-   - 点击"uploading an existing file"
-   - 拖拽所有网站文件上传
-   - 提交更改
-
-4. **启用GitHub Pages**
-   - 进入仓库设置
-   - 找到"Pages"选项
-   - Source选择"Deploy from a branch"
-   - 选择"main"分支和"/ (root)"
-   - 点击"Save"
-
-5. **获得网址**
-   ```
-   https://您的用户名.github.io/agriculture-ai-website
-   ```
-
----
-
-#### 🎯 选项B：Vercel部署
-
-**优点：**
-- 一键部署
-- 自动HTTPS
-- 全球CDN
-- 支持后端
-
-**步骤：**
-1. **访问 vercel.com**
-2. **用GitHub账号登录**
-3. **"Import Git Repository"**
-4. **选择您的仓库**
-5. **点击"Deploy"**
-6. **获得网址：**
-   ```
-   https://agriculture-ai-website.vercel.app
-   ```
-
----
-
-### 💰 方法3：云服务器部署（专业方案）
-
-#### 🏗️ 推荐云服务商：
-
-**学生优惠：**
-- 阿里云：学生认证9.9元/月
-- 腾讯云：学生认证10元/月
-- 华为云：免费体验1个月
-
-**普通用户：**
-- 阿里云：轻量应用服务器 60元/月起
-- 腾讯云：轻量服务器 50元/月起
-- 华为云：弹性云服务器 80元/月起
-
-#### 📋 部署步骤：
-1. **购买云服务器**
-2. **安装Python环境**
-3. **上传网站代码**
-4. **配置防火墙**
-5. **运行服务器**
-6. **配置域名（可选）**
-
----
-
-## 📱 手机端访问优化
-
-### 📊 添加移动端适配
-<tool_call>write
-<arg_key>content</arg_key>
-<arg_value>/* 移动端优化补充样式 */
+/* 平板端 (max-width: 768px) */
 @media (max-width: 768px) {
     .container {
-        padding: 0 10px;
+        padding: 0 15px;
     }
-    
+
+    /* 导航 */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: var(--transition);
+        box-shadow: var(--box-shadow);
+        padding: 2rem 0;
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu li {
+        margin: 1rem 0;
+    }
+
+    /* Hero 区域 */
     .hero {
-        padding: 100px 0 60px;
+        padding: 120px 0 80px;
         margin-top: 60px;
     }
-    
+
     .hero h1 {
         font-size: 1.8rem;
+        line-height: 1.3;
     }
-    
+
     .hero p {
         font-size: 1rem;
+        padding: 0 10px;
     }
-    
+
     .hero-buttons {
         flex-direction: column;
         align-items: center;
         gap: 1rem;
     }
-    
-    .section {
-        padding: 40px 0;
+
+    .hero-buttons .btn {
+        width: 80%;
+        max-width: 250px;
     }
-    
+
+    /* 内容区 */
+    .section {
+        padding: 50px 0;
+    }
+
     .section h2 {
         font-size: 1.8rem;
+        margin-bottom: 2rem;
     }
-    
+
+    /* 网格 */
     .grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
-    
+
     .news-container {
         grid-template-columns: 1fr;
     }
-    
+
+    /* 卡片 */
     .card, .news-card {
         padding: 1.5rem;
     }
-    
-    .timeline::before {
-        left: 30px;
+
+    .card-icon {
+        font-size: 2.5rem;
     }
-    
+
+    /* 时间线 */
+    .timeline::before {
+        left: 20px;
+    }
+
     .timeline-item {
         flex-direction: column !important;
+        align-items: flex-start;
+        padding-left: 0;
     }
-    
+
     .timeline-content {
-        margin-left: 60px;
-        width: calc(100% - 60px);
+        margin-left: 50px;
+        width: calc(100% - 50px);
+        margin-top: 10px;
     }
-    
+
     .timeline-date {
-        left: 30px;
+        left: 20px;
         transform: translateX(-50%);
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
     }
-    
-    /* 控制面板移动端优化 */
+
+    /* 新闻卡片 */
+    .news-image {
+        height: 150px;
+    }
+
+    .news-content {
+        padding: 1rem;
+    }
+
+    .news-content h3 {
+        font-size: 1.1rem;
+    }
+
+    /* 页脚 */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .footer-section ul {
+        padding-left: 0;
+    }
+
+    /* 实时控制面板 */
     .real-time-controls .container {
         flex-direction: column;
         gap: 10px;
-        padding: 10px;
+        padding: 10px 15px;
     }
-    
+
     .control-info {
         flex-direction: column;
         gap: 5px;
         text-align: center;
     }
-    
+
     .control-buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 5px;
+        gap: 8px;
         width: 100%;
     }
-    
+
     .btn-small {
         font-size: 0.8em;
-        padding: 8px 5px;
+        padding: 8px 10px;
         text-align: center;
     }
 }
 
+/* 手机端 (max-width: 480px) */
 @media (max-width: 480px) {
-    .hero {
-        padding: 80px 0 40px;
+    .container {
+        padding: 0 10px;
     }
-    
+
+    /* Hero */
+    .hero {
+        padding: 100px 0 60px;
+    }
+
     .hero h1 {
         font-size: 1.5rem;
     }
-    
-    .section {
-        padding: 30px 0;
+
+    .hero p {
+        font-size: 0.95rem;
     }
-    
+
+    .hero-buttons .btn {
+        width: 90%;
+        padding: 12px 20px;
+    }
+
+    /* 内容 */
+    .section {
+        padding: 40px 0;
+    }
+
     .section h2 {
         font-size: 1.5rem;
     }
-    
+
+    /* 卡片 */
     .card, .news-card {
         padding: 1rem;
     }
-    
+
+    .card h3, .news-content h3 {
+        font-size: 1rem;
+    }
+
+    .card p, .news-content p {
+        font-size: 0.9rem;
+    }
+
+    .card-meta, .news-meta {
+        font-size: 0.8rem;
+    }
+
+    .feature-list li {
+        font-size: 0.9rem;
+    }
+
+    /* 时间线 */
+    .timeline-content {
+        padding: 1rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1rem;
+    }
+
+    .policy-highlights h4 {
+        font-size: 0.95rem;
+    }
+
+    .policy-highlights li {
+        font-size: 0.85rem;
+    }
+
+    /* 新闻 */
+    .news-image {
+        height: 120px;
+        font-size: 2rem;
+    }
+
+    /* 按钮 */
+    .load-more-container {
+        margin-top: 2rem;
+    }
+
+    #load-more-news {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* 控制按钮 */
     .control-buttons {
         grid-template-columns: 1fr;
+    }
+
+    /* 页脚 */
+    .footer-section h3 {
+        font-size: 1.1rem;
+    }
+
+    .footer-section p,
+    .footer-section li {
+        font-size: 0.9rem;
+    }
+
+    .footer-bottom p {
+        font-size: 0.8rem;
     }
 }
 
 /* 触摸设备优化 */
 @media (hover: none) and (pointer: coarse) {
+    /* 禁用hover效果，改用active */
     .card:hover,
     .news-card:hover {
         transform: none;
         box-shadow: var(--box-shadow);
     }
-    
+
+    .card:active,
+    .news-card:active {
+        transform: scale(0.98);
+    }
+
     .nav-link:hover::after {
         width: 0;
     }
-    
+
+    .nav-link:active {
+        color: var(--primary-color);
+    }
+
     .btn:hover {
         transform: none;
         box-shadow: none;
     }
-    
+
     .btn:active {
-        transform: scale(0.98);
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+
+    .read-more:hover {
+        gap: 5px;
+    }
+
+    /* 增大点击区域 */
+    .nav-link {
+        padding: 10px 5px;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+
+    .read-more {
+        padding: 10px 0;
+    }
+}
+
+/* 横屏手机 */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 80px 0 40px;
+        margin-top: 50px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        margin-bottom: 1rem;
+    }
+
+    .section {
+        padding: 30px 0;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .navbar,
+    .hamburger,
+    .hero-buttons,
+    .load-more-container,
+    .real-time-controls,
+    footer {
+        display: none;
+    }
+
+    .hero {
+        margin-top: 0;
+        padding: 20px 0;
+        background: none;
+        color: black;
+    }
+
+    .card, .news-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+
+    .section {
+        padding: 20px 0;
     }
 }

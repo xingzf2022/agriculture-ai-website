@@ -1,4 +1,11 @@
-// 网站主要内容数据
+/**
+ * 智慧农业AI网站 - 主脚本文件
+ * 包含数据、交互逻辑和动画效果
+ */
+
+// ============================================
+// 网站数据
+// ============================================
 const websiteData = {
     aiApplications: [
         {
@@ -44,7 +51,7 @@ const websiteData = {
             source: "中国农业大学"
         }
     ],
-    
+
     agriculturalPlanning: [
         {
             title: "智慧农场规划",
@@ -71,7 +78,7 @@ const websiteData = {
             features: ["区域资源评估", "产业布局优化", "生态保护规划", "乡村振兴战略"]
         }
     ],
-    
+
     policies: [
         {
             title: "《全国智慧农业行动计划（2024—2028年）》",
@@ -110,7 +117,7 @@ const websiteData = {
             ]
         }
     ],
-    
+
     news: [
         {
             title: "深度求索发布DeepSeek-R1推理模型，震动全球AI市场",
@@ -163,289 +170,392 @@ const websiteData = {
     ]
 };
 
-// DOM元素加载完成后初始化
-document.addEventListener('DOMContentLoaded', function() {
-    initNavigation();
-    loadAIApplications();
-    loadAgriculturalPlanning();
-    loadPolicies();
-    loadNews();
-    initSmoothScrolling();
-    initLoadMore();
-});
+// ============================================
+// 工具函数
+// ============================================
 
-// 导航功能
-function initNavigation() {
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    hamburger.addEventListener('click', function() {
-        navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active');
-    });
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            navMenu.classList.remove('active');
-            hamburger.classList.remove('active');
-        });
-    });
+/**
+ * 防抖函数
+ * @param {Function} func - 要执行的函数
+ * @param {number} wait - 等待时间(毫秒)
+ * @returns {Function}
+ */
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
 }
 
-// 平滑滚动
-function initSmoothScrolling() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-}
-
-// 加载AI应用内容
-function loadAIApplications() {
-    const grid = document.getElementById('ai-applications-grid');
-    if (!grid) return;
-
-    const cards = websiteData.aiApplications.map(app => `
-        <div class="card">
-            <div class="card-icon">
-                <i class="fas ${app.icon}"></i>
-            </div>
-            <h3>${app.title}</h3>
-            <p>${app.description}</p>
-            <div class="card-meta">
-                <span class="date"><i class="far fa-calendar"></i> ${formatDate(app.date)}</span>
-                <span class="source"><i class="far fa-building"></i> ${app.source}</span>
-            </div>
-        </div>
-    `).join('');
-
-    grid.innerHTML = cards;
-}
-
-// 加载农业规划内容
-function loadAgriculturalPlanning() {
-    const grid = document.getElementById('planning-grid');
-    if (!grid) return;
-
-    const cards = websiteData.agriculturalPlanning.map(plan => `
-        <div class="card">
-            <div class="card-icon">
-                <i class="fas ${plan.icon}"></i>
-            </div>
-            <h3>${plan.title}</h3>
-            <p>${plan.description}</p>
-            <ul class="feature-list">
-                ${plan.features.map(feature => `<li><i class="fas fa-check"></i> ${feature}</li>`).join('')}
-            </ul>
-        </div>
-    `).join('');
-
-    grid.innerHTML = cards;
-}
-
-// 加载政策内容
-function loadPolicies() {
-    const timeline = document.getElementById('policy-timeline');
-    if (!timeline) return;
-
-    const items = websiteData.policies.map(policy => `
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h3>${policy.title}</h3>
-                <p>${policy.description}</p>
-                <div class="policy-highlights">
-                    <h4>主要亮点：</h4>
-                    <ul>
-                        ${policy.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
-                    </ul>
-                </div>
-                <div class="policy-meta">
-                    <span class="date"><i class="far fa-calendar"></i> ${formatDate(policy.date)}</span>
-                    <span class="department"><i class="far fa-building"></i> ${policy.department}</span>
-                </div>
-            </div>
-            <div class="timeline-date">${formatDate(policy.date)}</div>
-        </div>
-    `).join('');
-
-    timeline.innerHTML = items;
-}
-
-// 加载新闻内容
-let currentNewsIndex = 0;
-const newsPerPage = 6;
-
-function loadNews() {
-    const container = document.getElementById('news-container');
-    if (!container) return;
-
-    const newsToShow = websiteData.news.slice(currentNewsIndex, currentNewsIndex + newsPerPage);
-    
-    const newsCards = newsToShow.map(news => `
-        <article class="news-card">
-            <div class="news-image">
-                <i class="fas fa-newspaper"></i>
-            </div>
-            <div class="news-content">
-                <div class="news-meta">
-                    <span class="category">${news.category}</span>
-                    <span class="date">${formatDate(news.date)}</span>
-                </div>
-                <h3>${news.title}</h3>
-                <p>${news.description}</p>
-                <div class="news-footer">
-                    <span class="source"><i class="far fa-newspaper"></i> ${news.source}</span>
-                    <a href="${news.url}" class="read-more">
-                        阅读更多 <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </article>
-    `).join('');
-
-    if (currentNewsIndex === 0) {
-        container.innerHTML = newsCards;
-    } else {
-        container.innerHTML += newsCards;
-    }
-    
-    currentNewsIndex += newsPerPage;
-    updateLoadMoreButton();
-}
-
-// 加载更多新闻
-function initLoadMore() {
-    const loadMoreBtn = document.getElementById('load-more-news');
-    if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', loadNews);
-    }
-}
-
-// 更新加载更多按钮状态
-function updateLoadMoreButton() {
-    const loadMoreBtn = document.getElementById('load-more-news');
-    if (loadMoreBtn) {
-        if (currentNewsIndex >= websiteData.news.length) {
-            loadMoreBtn.style.display = 'none';
-        } else {
-            loadMoreBtn.style.display = 'inline-block';
+/**
+ * 节流函数
+ * @param {Function} func - 要执行的函数
+ * @param {number} limit - 限制时间(毫秒)
+ * @returns {Function}
+ */
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
         }
-    }
+    };
 }
 
-// 日期格式化
+/**
+ * 日期格式化
+ * @param {string} dateString - 日期字符串
+ * @returns {string}
+ */
 function formatDate(dateString) {
     const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString;
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
 
-// 滚动动画
-function animateOnScroll() {
-    const elements = document.querySelectorAll('.card, .timeline-item, .news-card');
-    
-    elements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
-        const elementVisible = 150;
-        
-        if (elementTop < window.innerHeight - elementVisible) {
-            element.classList.add('animate-in');
+/**
+ * HTML转义 - 防止XSS
+ * @param {string} str - 原始字符串
+ * @returns {string}
+ */
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+// ============================================
+// 导航功能
+// ============================================
+function initNavigation() {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    if (!hamburger || !navMenu) return;
+
+    hamburger.addEventListener('click', function() {
+        const isExpanded = navMenu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+        hamburger.setAttribute('aria-expanded', isExpanded);
+    });
+
+    // 点击导航链接后关闭菜单
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // 点击页面其他地方关闭菜单
+    document.addEventListener('click', function(e) {
+        if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // ESC键关闭菜单
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.focus();
         }
     });
 }
 
-// 添加动画样式
-const style = document.createElement('style');
-style.textContent = `
-    .card, .timeline-item, .news-card {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .animate-in {
-        opacity: 1;
-        transform: translateY(0);
-    }
-`;
-document.head.appendChild(style);
+// ============================================
+// 平滑滚动
+// ============================================
+function initSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
 
-// 监听滚动事件
-window.addEventListener('scroll', animateOnScroll);
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                const navHeight = document.querySelector('.navbar')?.offsetHeight || 0;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
 
-// 页面加载完成后执行一次动画检查
-window.addEventListener('load', function() {
-    animateOnScroll();
-    handleResponsive();
-});
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
 
-// 响应式处理
-function handleResponsive() {
-    const windowWidth = window.innerWidth;
-    const timeline = document.querySelector('.timeline');
-    
-    if (timeline && windowWidth <= 768) {
-        // 移动端时间线特殊处理
-        const timelineItems = document.querySelectorAll('.timeline-item');
-        timelineItems.forEach((item, index) => {
-            if (index % 2 === 1) {
-                item.style.flexDirection = 'column';
+                // 更新焦点用于无障碍
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
             }
         });
-    }
+    });
 }
 
-// 监听窗口大小变化
-window.addEventListener('resize', handleResponsive);
+// ============================================
+// 内容加载函数
+// ============================================
+function loadAIApplications() {
+    const grid = document.getElementById('ai-applications-grid');
+    if (!grid) return;
 
-// 搜索功能（可选）
-function initSearch() {
-    // 可以在这里添加搜索功能
-    // 例如搜索AI应用、新闻等内容
+    const cards = websiteData.aiApplications.map(app => `
+        <article class="card" role="listitem">
+            <div class="card-icon">
+                <i class="fas ${escapeHtml(app.icon)}" aria-hidden="true"></i>
+            </div>
+            <h3>${escapeHtml(app.title)}</h3>
+            <p>${escapeHtml(app.description)}</p>
+            <div class="card-meta">
+                <span class="date"><i class="far fa-calendar" aria-hidden="true"></i> ${formatDate(app.date)}</span>
+                <span class="source"><i class="far fa-building" aria-hidden="true"></i> ${escapeHtml(app.source)}</span>
+            </div>
+        </article>
+    `).join('');
+
+    grid.innerHTML = cards;
 }
 
-// 分享功能
-function shareContent(title, url) {
-    if (navigator.share) {
-        navigator.share({
-            title: title,
-            url: url
-        });
+function loadAgriculturalPlanning() {
+    const grid = document.getElementById('planning-grid');
+    if (!grid) return;
+
+    const cards = websiteData.agriculturalPlanning.map(plan => `
+        <article class="card" role="listitem">
+            <div class="card-icon">
+                <i class="fas ${escapeHtml(plan.icon)}" aria-hidden="true"></i>
+            </div>
+            <h3>${escapeHtml(plan.title)}</h3>
+            <p>${escapeHtml(plan.description)}</p>
+            <ul class="feature-list" aria-label="功能特点">
+                ${plan.features.map(feature => `<li><i class="fas fa-check" aria-hidden="true"></i> ${escapeHtml(feature)}</li>`).join('')}
+            </ul>
+        </article>
+    `).join('');
+
+    grid.innerHTML = cards;
+}
+
+function loadPolicies() {
+    const timeline = document.getElementById('policy-timeline');
+    if (!timeline) return;
+
+    const items = websiteData.policies.map(policy => `
+        <article class="timeline-item" role="listitem">
+            <div class="timeline-content">
+                <h3>${escapeHtml(policy.title)}</h3>
+                <p>${escapeHtml(policy.description)}</p>
+                <div class="policy-highlights">
+                    <h4>主要亮点：</h4>
+                    <ul>
+                        ${policy.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="policy-meta">
+                    <span class="date"><i class="far fa-calendar" aria-hidden="true"></i> ${formatDate(policy.date)}</span>
+                    <span class="department"><i class="far fa-building" aria-hidden="true"></i> ${escapeHtml(policy.department)}</span>
+                </div>
+            </div>
+            <div class="timeline-date">${formatDate(policy.date)}</div>
+        </article>
+    `).join('');
+
+    timeline.innerHTML = items;
+}
+
+// 新闻分页状态
+let currentNewsIndex = 0;
+const newsPerPage = 6;
+
+function loadNews(append = false) {
+    const container = document.getElementById('news-container');
+    if (!container) return;
+
+    const newsToShow = websiteData.news.slice(currentNewsIndex, currentNewsIndex + newsPerPage);
+
+    const newsCards = newsToShow.map(news => `
+        <article class="news-card" role="listitem">
+            <div class="news-image">
+                <i class="fas fa-newspaper" aria-hidden="true"></i>
+            </div>
+            <div class="news-content">
+                <div class="news-meta">
+                    <span class="category">${escapeHtml(news.category)}</span>
+                    <span class="date">${formatDate(news.date)}</span>
+                </div>
+                <h3>${escapeHtml(news.title)}</h3>
+                <p>${escapeHtml(news.description)}</p>
+                <div class="news-footer">
+                    <span class="source"><i class="far fa-newspaper" aria-hidden="true"></i> ${escapeHtml(news.source)}</span>
+                    <a href="${escapeHtml(news.url)}" class="read-more" aria-label="阅读更多：${escapeHtml(news.title)}">
+                        阅读更多 <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+    `).join('');
+
+    if (append) {
+        container.innerHTML += newsCards;
     } else {
-        // 降级方案：复制链接到剪贴板
-        navigator.clipboard.writeText(url).then(() => {
-            alert('链接已复制到剪贴板');
-        });
+        container.innerHTML = newsCards;
+    }
+
+    currentNewsIndex += newsPerPage;
+    updateLoadMoreButton();
+}
+
+function updateLoadMoreButton() {
+    const loadMoreBtn = document.getElementById('load-more-news');
+    if (loadMoreBtn) {
+        loadMoreBtn.style.display = currentNewsIndex >= websiteData.news.length ? 'none' : 'inline-block';
     }
 }
 
-// 错误处理
-window.addEventListener('error', function(e) {
-    console.error('网站发生错误:', e.error);
-    // 可以在这里添加错误上报逻辑
+function initLoadMore() {
+    const loadMoreBtn = document.getElementById('load-more-news');
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => loadNews(true));
+    }
+}
+
+// ============================================
+// 滚动动画
+// ============================================
+function initScrollAnimations() {
+    // 添加动画样式
+    const style = document.createElement('style');
+    style.textContent = `
+        .card, .timeline-item, .news-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .card, .timeline-item, .news-card {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 使用节流优化滚动性能
+    const animateOnScroll = throttle(function() {
+        const elements = document.querySelectorAll('.card:not(.animate-in), .timeline-item:not(.animate-in), .news-card:not(.animate-in)');
+
+        elements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+
+            if (elementTop < window.innerHeight - elementVisible) {
+                element.classList.add('animate-in');
+            }
+        });
+    }, 100);
+
+    window.addEventListener('scroll', animateOnScroll, { passive: true });
+
+    // 初始检查
+    setTimeout(animateOnScroll, 100);
+}
+
+// ============================================
+// 响应式处理
+// ============================================
+const handleResponsive = debounce(function() {
+    const windowWidth = window.innerWidth;
+    const timeline = document.querySelector('.timeline');
+
+    if (timeline && windowWidth <= 768) {
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach((item) => {
+            item.style.flexDirection = 'column';
+        });
+    }
+}, 250);
+
+// ============================================
+// 初始化
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    // 加载内容
+    loadAIApplications();
+    loadAgriculturalPlanning();
+    loadPolicies();
+    loadNews();
+
+    // 初始化交互
+    initNavigation();
+    initSmoothScrolling();
+    initLoadMore();
+    initScrollAnimations();
+
+    // 响应式处理
+    handleResponsive();
+    window.addEventListener('resize', handleResponsive, { passive: true });
 });
 
-// 性能优化
-function optimizeImages() {
-    // 图片懒加载等优化
+// ============================================
+// 分享功能
+// ============================================
+function shareContent(title, url) {
+    if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+            showNotification('链接已复制到剪贴板', 'success');
+        }).catch(() => {});
+    }
 }
 
-// 初始化所有功能
-function init() {
-    handleResponsive();
-    optimizeImages();
-    // 可以添加更多初始化功能
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.setAttribute('role', 'alert');
+    notification.textContent = message;
+
+    Object.assign(notification.style, {
+        position: 'fixed',
+        top: '100px',
+        right: '20px',
+        background: type === 'success' ? '#27ae60' : '#3498db',
+        color: 'white',
+        padding: '12px 20px',
+        borderRadius: '8px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+        zIndex: '10000',
+        animation: 'slideIn 0.3s ease'
+    });
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
 }
 
-// 页面完全加载后初始化
-window.addEventListener('DOMContentLoaded', init);
+// 导出供外部使用
+window.shareContent = shareContent;
+window.showNotification = showNotification;
